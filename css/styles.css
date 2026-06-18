@@ -1,0 +1,465 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GLOBAL (Reset & Accesibilidad)
+   ========================================================================== */
+:root {
+    /* Paleta Institucional / Gubernamental Elegante */
+    --bg-principal: #ffffff;
+    --bg-secundario: #f4f6f9;
+    --texto-principal: #1a202c;
+    --texto-secundario: #4a5568;
+    --primario: #2c3e50; /* Azul oscuro institucional */
+    --primario-hover: #1a252f;
+    --acentuado: #7f8c8d;
+    --borde: #e2e8f0;
+    --blanco: #ffffff;
+    --fuente: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Variables para el Modo Oscuro (Se activarán mediante JS) */
+[data-theme="dark"] {
+    --bg-principal: #121824;
+    --bg-secundario: #1a2333;
+    --texto-principal: #f7fafc;
+    --texto-secundario: #cbd5e0;
+    --primario: #3182ce; /* Azul más brillante para contraste */
+    --primario-hover: #63b3ed;
+    --borde: #2d3748;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--fuente);
+    color: var(--texto-principal);
+    background-color: var(--bg-principal);
+    line-height: 1.6;
+}
+
+/* Indicador visual de accesibilidad para navegación por teclado */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. ESTILOS BASE: ORIENTADOS A MOBILE (Pantallas < 768px)
+   ========================================================================== */
+
+header {
+    background-color: var(--bg-secundario);
+    border-bottom: 1px solid var(--borde);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: center;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-container h1 {
+    font-size: 1.2rem; 
+    color: var(--primario);
+}
+
+.badge {
+    font-size: 0.8rem;
+    background-color: var(--primario);
+    color: var(--blanco);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row; 
+    list-style: none;
+    gap: 0.8rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto-secundario);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primario);
+}
+
+.btn-toggle {
+    background-color: var(--primario);
+    color: var(--blanco);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-toggle:hover {
+    background-color: var(--primario-hover);
+}
+
+/* Sección Hero en móvil */
+.hero {
+    padding: 4rem 5%; /* Padding reducido */
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-secundario) 0%, var(--bg-principal) 100%);
+}
+
+.hero h2 {
+    font-size: 1.8rem; /* Fuente más pequeña */
+    color: var(--primario);
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--texto-secundario);
+    max-width: 600px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column; /* Botones uno abajo del otro en móvil */
+    gap: 0.8rem;
+}
+
+.btn-primary, .btn-secondary {
+    text-decoration: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primario);
+    color: var(--blanco);
+}
+
+.btn-primary:hover {
+    background-color: var(--primario-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primario);
+    border: 2px solid var(--primario);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primario);
+    color: var(--blanco);
+}
+
+/* Características en móvil */
+.structures-section {
+    padding: 4rem 5%;
+    background-color: var(--bg-secundario);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+    font-size: 1.8rem;
+    color: var(--primario);
+    margin-bottom: 1rem;
+}
+
+/* Grid en 1 sola columna para móviles */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primario);
+}
+
+.tech-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: var(--bg-secundario);
+    color: var(--texto-secundario);
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-weight: 600;
+    border: 1px solid var(--borde);
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.card ul {
+    padding-left: 1.2rem;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.card li {
+    margin-bottom: 0.5rem;
+}
+
+/* Tabla de Datos en móvil */
+.data-section {
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.data-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.data-section p {
+    color: var(--texto-secundario);
+    margin-bottom: 2rem;
+}
+
+.table-container {
+    overflow-x: auto; /* Scroll horizontal preventivo para celulares */
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    background-color: var(--bg-principal);
+}
+
+.data-table th, .data-table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+.data-table th {
+    background-color: var(--bg-secundario);
+    color: var(--primario);
+    font-weight: 600;
+}
+
+.year-badge {
+    background-color: #e2e8f0;
+    color: #4a5568;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Formulario en móvil */
+.contact-section {
+    padding: 4rem 5%;
+    background-color: var(--bg-secundario);
+}
+
+.contact-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+}
+
+.contact-card h2 {
+    margin-bottom: 1rem;
+    color: var(--primario);
+}
+
+.contact-card p {
+    color: var(--texto-secundario);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--borde);
+    border-radius: 5px;
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primario);
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primario);
+    color: var(--blanco);
+    border: none;
+    padding: 1rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: var(--primario-hover);
+}
+
+footer {
+    background-color: var(--primario);
+    color: #e2e8f0;
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.footer-subtext {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    margin-top: 0.5rem;
+}
+
+
+/* ==========================================================================
+   2. BREAKPOINT TABLET (Pantallas de 768px en adelante)
+   ========================================================================== */
+@media (min-width: 768px) {
+    nav ul {
+        gap: 2rem;
+    }
+
+    /* Los botones del hero se alinean lado a lado */
+    .hero-actions {
+        flex-direction: row;
+        justify-content:center;
+        gap: 1rem;
+    }
+
+    /* Las tarjetas pasan a organizarse en 2 columnas */
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* Ajustes progresivos de tamaño de fuentes y padding */
+    .hero {
+        padding: 5rem 5%;
+    }
+
+    .hero h2 {
+        font-size: 2.1rem;
+    }
+
+    .contact-card {
+        padding: 3rem;
+    }
+}
+
+
+/* ==========================================================================
+   3. BREAKPOINT DESKTOP (Pantallas de 1024px en adelante)
+   ========================================================================== */
+@media (min-width: 1024px) {
+    header {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 1rem 5%;
+    }
+
+    .logo-container h1 {
+        font-size: 1.4rem;
+    }
+
+    nav ul {
+        gap: 2rem;
+    }
+
+    /* El hero toma dimensiones completas */
+    .hero {
+        padding: 6rem 5%;
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+
+    /* Las tarjetas pasan a su layout de 3 columnas iguales */
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .structures-section, .data-section, .contact-section {
+        padding: 5rem 5%;
+    }
+
+    .section-header h2, .data-section h2 {
+        font-size: 2rem;
+    }
+}
